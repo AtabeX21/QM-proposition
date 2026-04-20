@@ -1,0 +1,1367 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>QM — Quinto Mundo — Un réseau mycélien d'intelligence collective</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300..900;1,9..144,300..900&family=JetBrains+Mono:wght@400;500;700&family=Instrument+Serif:ital@0;1&display=swap" rel="stylesheet">
+<style>
+:root {
+  --ink: #0a0e0c;
+  --paper: #f4efe6;
+  --earth: #2a1f17;
+  --copper: #b8624a;
+  --moss: #425c42;
+  --water: #2d4a5c;
+  --gold: #c8a15a;
+  --clay: #8a4a32;
+  --bone: #e8ddc8;
+  --shadow: rgba(10, 14, 12, 0.15);
+  --mist: rgba(244, 239, 230, 0.6);
+}
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  background: var(--paper);
+  color: var(--ink);
+  font-family: 'Fraunces', Georgia, serif;
+  font-weight: 350;
+  line-height: 1.55;
+  overflow-x: hidden;
+  position: relative;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background-image:
+    radial-gradient(circle at 20% 30%, rgba(184, 98, 74, 0.04) 0%, transparent 50%),
+    radial-gradient(circle at 80% 70%, rgba(45, 74, 92, 0.04) 0%, transparent 50%),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='400' height='400'%3E%3Cfilter id='n'%3E%3CfeTurbulence baseFrequency='0.9' numOctaves='2'/%3E%3CfeColorMatrix values='0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='400' height='400' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events: none;
+  z-index: 1;
+}
+
+main { position: relative; z-index: 2; }
+
+/* ═══════════ NAVIGATION ═══════════ */
+nav {
+  position: fixed;
+  top: 2rem;
+  right: 2rem;
+  z-index: 100;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.68rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  background: var(--paper);
+  border: 1px solid var(--earth);
+  padding: 0.9rem 1.1rem;
+  box-shadow: 4px 4px 0 var(--earth);
+}
+nav ul { list-style: none; display: flex; flex-direction: column; gap: 0.4rem; }
+nav a {
+  color: var(--earth);
+  text-decoration: none;
+  transition: color 0.2s;
+  display: block;
+}
+nav a:hover { color: var(--copper); }
+nav .nav-num {
+  display: inline-block;
+  width: 1.5em;
+  color: var(--copper);
+}
+
+/* ═══════════ HERO ═══════════ */
+.hero {
+  min-height: 100vh;
+  padding: 6rem 4rem 4rem;
+  display: grid;
+  grid-template-columns: 1fr 1.5fr;
+  gap: 4rem;
+  align-items: center;
+  position: relative;
+  border-bottom: 1px solid var(--earth);
+}
+
+.hero-left {
+  border-left: 1px solid var(--earth);
+  padding-left: 3rem;
+  position: relative;
+}
+
+.hero-meta {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+  margin-bottom: 2rem;
+  line-height: 1.8;
+}
+
+.hero-meta span { display: block; }
+.hero-meta .accent { color: var(--copper); }
+
+.qm-mark {
+  font-family: 'Instrument Serif', serif;
+  font-size: 14rem;
+  line-height: 0.9;
+  color: var(--earth);
+  font-style: italic;
+  position: relative;
+  display: inline-block;
+}
+
+.qm-mark::after {
+  content: '';
+  position: absolute;
+  bottom: 0.5rem;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--copper);
+}
+
+.qm-expansion {
+  font-family: 'Fraunces', serif;
+  font-size: 1.1rem;
+  font-style: italic;
+  color: var(--moss);
+  margin-top: 1.5rem;
+  font-weight: 300;
+}
+
+.hero-right h1 {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2.5rem, 5vw, 4.2rem);
+  font-weight: 300;
+  line-height: 1.0;
+  letter-spacing: -0.02em;
+  color: var(--ink);
+  margin-bottom: 2rem;
+}
+
+.hero-right h1 em {
+  font-family: 'Instrument Serif', serif;
+  font-weight: 400;
+  color: var(--copper);
+}
+
+.hero-right .epigraph {
+  font-size: 1.15rem;
+  line-height: 1.6;
+  color: var(--earth);
+  max-width: 42ch;
+  margin-bottom: 2rem;
+}
+
+.hero-right .byline {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.1em;
+  color: var(--clay);
+  padding-top: 1.5rem;
+  border-top: 1px solid var(--copper);
+  max-width: 42ch;
+}
+
+/* ═══════════ SECTIONS ═══════════ */
+section {
+  padding: 8rem 4rem;
+  position: relative;
+  border-bottom: 1px solid var(--earth);
+}
+
+.section-num {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  color: var(--copper);
+  margin-bottom: 1rem;
+  display: block;
+}
+
+.section-title {
+  font-family: 'Fraunces', serif;
+  font-size: clamp(2rem, 4vw, 3.5rem);
+  font-weight: 300;
+  line-height: 1.05;
+  letter-spacing: -0.02em;
+  margin-bottom: 3rem;
+  max-width: 20ch;
+}
+
+.section-title em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--copper);
+}
+
+/* ═══════════ THESIS ═══════════ */
+.thesis {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom-color: var(--ink);
+}
+
+.thesis .section-num { color: var(--gold); }
+
+.thesis-grid {
+  display: grid;
+  grid-template-columns: 1fr 2fr;
+  gap: 5rem;
+  align-items: start;
+}
+
+.thesis-quote {
+  font-family: 'Instrument Serif', serif;
+  font-size: 1.8rem;
+  line-height: 1.3;
+  font-style: italic;
+  color: var(--bone);
+  border-left: 2px solid var(--gold);
+  padding-left: 2rem;
+}
+
+.thesis-quote cite {
+  display: block;
+  margin-top: 1.5rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  font-style: normal;
+  letter-spacing: 0.15em;
+  color: var(--gold);
+  text-transform: uppercase;
+}
+
+.thesis-text {
+  font-size: 1.2rem;
+  line-height: 1.7;
+  color: var(--bone);
+}
+
+.thesis-text p + p { margin-top: 1.5rem; }
+.thesis-text strong {
+  color: var(--gold);
+  font-weight: 500;
+}
+
+/* ═══════════ MAP / NODES ═══════════ */
+.nodes {
+  background: var(--paper);
+}
+
+.map-container {
+  position: relative;
+  width: 100%;
+  max-width: 1100px;
+  margin: 2rem auto 4rem;
+  aspect-ratio: 4 / 3;
+  background: var(--bone);
+  border: 1px solid var(--earth);
+  box-shadow: 8px 8px 0 var(--earth);
+}
+
+.map-container svg {
+  width: 100%;
+  height: 100%;
+  display: block;
+}
+
+.node-marker {
+  cursor: pointer;
+  transition: all 0.3s;
+}
+.node-marker:hover { transform: scale(1.15); }
+.node-marker.active .node-dot { fill: var(--copper); }
+
+.node-dot {
+  fill: var(--earth);
+  transition: fill 0.3s;
+}
+.node-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 9px;
+  letter-spacing: 0.1em;
+  fill: var(--earth);
+  text-transform: uppercase;
+  pointer-events: none;
+}
+
+.node-panel {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 2rem;
+  margin-top: 3rem;
+}
+
+.node-card {
+  border: 1px solid var(--earth);
+  padding: 1.8rem;
+  background: var(--bone);
+  position: relative;
+  transition: all 0.25s;
+  cursor: default;
+}
+
+.node-card:hover {
+  transform: translate(-3px, -3px);
+  box-shadow: 6px 6px 0 var(--copper);
+}
+
+.node-card .node-index {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  color: var(--copper);
+  text-transform: uppercase;
+}
+
+.node-card h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 1.35rem;
+  margin: 0.5rem 0 0.8rem;
+  line-height: 1.2;
+}
+
+.node-card p {
+  font-size: 0.95rem;
+  line-height: 1.55;
+  color: var(--earth);
+}
+
+.node-card .node-tag {
+  display: inline-block;
+  margin-top: 1rem;
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.1em;
+  color: var(--moss);
+  text-transform: uppercase;
+}
+
+/* ═══════════ LAYERS ═══════════ */
+.layers {
+  background: var(--earth);
+  color: var(--paper);
+  border-bottom-color: var(--earth);
+}
+
+.layers .section-num { color: var(--gold); }
+.layers .section-title { color: var(--bone); }
+
+.layer-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 0;
+  border: 1px solid var(--gold);
+}
+
+.layer {
+  padding: 3rem 2.5rem;
+  border-right: 1px solid var(--gold);
+  position: relative;
+  transition: background 0.3s;
+}
+
+.layer:last-child { border-right: none; }
+.layer:hover { background: rgba(200, 161, 90, 0.1); }
+
+.layer-num {
+  font-family: 'Instrument Serif', serif;
+  font-size: 4rem;
+  font-style: italic;
+  color: var(--gold);
+  line-height: 1;
+  margin-bottom: 1rem;
+}
+
+.layer-name {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.25em;
+  color: var(--gold);
+  text-transform: uppercase;
+  margin-bottom: 0.5rem;
+}
+
+.layer h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 1.8rem;
+  color: var(--bone);
+  line-height: 1.15;
+  margin-bottom: 1.5rem;
+}
+
+.layer h3 em {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--copper);
+}
+
+.layer p {
+  color: var(--bone);
+  opacity: 0.85;
+  font-size: 0.98rem;
+  line-height: 1.65;
+  margin-bottom: 1rem;
+}
+
+.layer .claude-role {
+  margin-top: 1.5rem;
+  padding-top: 1.5rem;
+  border-top: 1px solid rgba(200, 161, 90, 0.3);
+  font-size: 0.88rem;
+  color: var(--gold);
+  font-style: italic;
+}
+
+/* ═══════════ PHASES ═══════════ */
+.phases {
+  background: var(--paper);
+}
+
+.phase-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 3rem;
+  margin-top: 2rem;
+}
+
+.phase {
+  padding: 3rem;
+  border: 1px solid var(--earth);
+  position: relative;
+  background: var(--bone);
+}
+
+.phase.phase-2 {
+  background: var(--earth);
+  color: var(--bone);
+}
+
+.phase-tag {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.25em;
+  text-transform: uppercase;
+  color: var(--copper);
+  display: block;
+  margin-bottom: 1rem;
+}
+
+.phase.phase-2 .phase-tag { color: var(--gold); }
+
+.phase h3 {
+  font-family: 'Fraunces', serif;
+  font-weight: 300;
+  font-size: 2rem;
+  line-height: 1.1;
+  margin-bottom: 1rem;
+}
+
+.phase h3 em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--copper);
+}
+
+.phase.phase-2 h3 em { color: var(--gold); }
+
+.phase .phase-months {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  color: var(--moss);
+  margin-bottom: 2rem;
+}
+
+.phase.phase-2 .phase-months { color: var(--gold); }
+
+.phase p {
+  font-size: 1rem;
+  line-height: 1.6;
+  margin-bottom: 1rem;
+}
+
+.phase ul {
+  list-style: none;
+  margin-top: 1.5rem;
+}
+
+.phase li {
+  padding: 0.8rem 0;
+  border-top: 1px solid rgba(0,0,0,0.1);
+  font-size: 0.95rem;
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 1rem;
+  align-items: start;
+}
+
+.phase.phase-2 li {
+  border-top-color: rgba(200, 161, 90, 0.2);
+}
+
+.phase li .bullet {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  color: var(--copper);
+  font-size: 1.1rem;
+}
+
+.phase.phase-2 li .bullet { color: var(--gold); }
+
+/* ═══════════ AGENTIC DIAGRAM ═══════════ */
+.agentic-viz {
+  margin-top: 4rem;
+  padding: 3rem;
+  background: var(--ink);
+  border: 1px solid var(--earth);
+}
+
+.agentic-viz svg {
+  width: 100%;
+  max-width: 900px;
+  margin: 0 auto;
+  display: block;
+}
+
+/* ═══════════ GRAPHIC NOVEL ═══════════ */
+.novel {
+  background: var(--copper);
+  color: var(--paper);
+  border-bottom-color: var(--copper);
+}
+
+.novel .section-num { color: var(--ink); }
+.novel .section-title { color: var(--ink); }
+
+.novel-grid {
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 4rem;
+  align-items: center;
+}
+
+.novel-text p {
+  font-size: 1.1rem;
+  line-height: 1.65;
+  color: var(--ink);
+  margin-bottom: 1.2rem;
+}
+
+.novel-text strong {
+  font-weight: 500;
+  background: var(--ink);
+  color: var(--copper);
+  padding: 0.05em 0.3em;
+}
+
+.novel-visual {
+  aspect-ratio: 3/4;
+  background: var(--ink);
+  border: 3px solid var(--ink);
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  grid-template-rows: 1.2fr 1fr 1fr;
+  gap: 8px;
+  padding: 8px;
+}
+
+.panel {
+  background: var(--bone);
+  position: relative;
+  overflow: hidden;
+  padding: 1rem;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+}
+
+.panel:nth-child(1) { grid-column: 1/3; }
+
+.panel-caption {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.1em;
+  text-transform: uppercase;
+  color: var(--earth);
+}
+
+.panel-text {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 1rem;
+  line-height: 1.2;
+  color: var(--earth);
+}
+
+.panel-mark {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  color: var(--copper);
+  font-style: italic;
+  position: absolute;
+  bottom: 0.5rem;
+  right: 0.8rem;
+  line-height: 1;
+}
+
+/* ═══════════ DELIVERABLES ═══════════ */
+.deliverables {
+  background: var(--paper);
+}
+
+.deliverable-list {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 0;
+  border: 1px solid var(--earth);
+}
+
+.deliverable {
+  padding: 2.5rem 2rem;
+  border-right: 1px solid var(--earth);
+  border-bottom: 1px solid var(--earth);
+  transition: background 0.25s;
+}
+
+.deliverable:nth-child(even) { border-right: none; }
+.deliverable:nth-last-child(-n+2) { border-bottom: none; }
+
+.deliverable:hover { background: var(--bone); }
+
+.deliverable-num {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: 2.5rem;
+  color: var(--copper);
+  line-height: 1;
+}
+
+.deliverable h4 {
+  font-family: 'Fraunces', serif;
+  font-weight: 400;
+  font-size: 1.2rem;
+  margin: 0.8rem 0;
+  line-height: 1.2;
+}
+
+.deliverable p {
+  font-size: 0.92rem;
+  color: var(--earth);
+  line-height: 1.55;
+}
+
+/* ═══════════ BUDGET ═══════════ */
+.budget {
+  background: var(--moss);
+  color: var(--bone);
+  border-bottom-color: var(--moss);
+}
+
+.budget .section-num { color: var(--gold); }
+.budget .section-title { color: var(--bone); }
+
+.budget-total {
+  font-family: 'Instrument Serif', serif;
+  font-size: clamp(4rem, 10vw, 8rem);
+  line-height: 1;
+  color: var(--gold);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+}
+
+.budget-subtitle {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.85rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--bone);
+  margin-bottom: 3rem;
+}
+
+.budget-grid {
+  display: grid;
+  grid-template-columns: repeat(6, 1fr);
+  gap: 0;
+  margin: 2rem 0;
+  border-top: 1px solid var(--gold);
+  border-bottom: 1px solid var(--gold);
+}
+
+.budget-item {
+  padding: 1.5rem 1rem;
+  border-right: 1px solid rgba(200, 161, 90, 0.3);
+}
+
+.budget-item:last-child { border-right: none; }
+
+.budget-pct {
+  font-family: 'Instrument Serif', serif;
+  font-size: 2.5rem;
+  color: var(--gold);
+  font-style: italic;
+  line-height: 1;
+  margin-bottom: 0.5rem;
+}
+
+.budget-label {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.65rem;
+  letter-spacing: 0.15em;
+  text-transform: uppercase;
+  line-height: 1.4;
+}
+
+.budget-note {
+  font-size: 0.95rem;
+  line-height: 1.6;
+  max-width: 60ch;
+  margin-top: 2rem;
+  font-style: italic;
+  opacity: 0.85;
+}
+
+/* ═══════════ CLOSING ═══════════ */
+.closing {
+  background: var(--ink);
+  color: var(--paper);
+  border-bottom: none;
+  min-height: 60vh;
+  display: flex;
+  align-items: center;
+}
+
+.closing-content {
+  max-width: 800px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.closing blockquote {
+  font-family: 'Instrument Serif', serif;
+  font-style: italic;
+  font-size: clamp(1.4rem, 2.5vw, 2rem);
+  line-height: 1.35;
+  color: var(--bone);
+  margin-bottom: 3rem;
+  quotes: """ """;
+}
+
+.closing blockquote::before { content: open-quote; color: var(--gold); }
+.closing blockquote::after { content: close-quote; color: var(--gold); }
+
+.closing cite {
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.75rem;
+  letter-spacing: 0.2em;
+  color: var(--gold);
+  font-style: normal;
+  text-transform: uppercase;
+  display: block;
+  margin-bottom: 3rem;
+}
+
+.closing .final {
+  font-family: 'Fraunces', serif;
+  font-size: 1.8rem;
+  font-weight: 300;
+  color: var(--paper);
+  letter-spacing: -0.01em;
+}
+
+.closing .final em {
+  font-family: 'Instrument Serif', serif;
+  color: var(--copper);
+}
+
+.closing-meta {
+  margin-top: 4rem;
+  padding-top: 2rem;
+  border-top: 1px solid var(--earth);
+  font-family: 'JetBrains Mono', monospace;
+  font-size: 0.7rem;
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  color: var(--clay);
+  line-height: 2;
+}
+
+/* ═══════════ ANIMATIONS ═══════════ */
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes drawLine {
+  from { stroke-dashoffset: 1000; }
+  to { stroke-dashoffset: 0; }
+}
+
+.reveal {
+  opacity: 0;
+  animation: fadeUp 0.8s ease-out forwards;
+}
+
+.hero-meta { animation: fadeUp 0.6s ease-out 0.2s both; }
+.qm-mark { animation: fadeUp 0.8s ease-out 0.4s both; }
+.qm-expansion { animation: fadeUp 0.8s ease-out 0.6s both; }
+.hero-right h1 { animation: fadeUp 0.9s ease-out 0.8s both; }
+.hero-right .epigraph { animation: fadeUp 0.9s ease-out 1.0s both; }
+.hero-right .byline { animation: fadeUp 0.9s ease-out 1.2s both; }
+
+.pulse-path {
+  stroke-dasharray: 8 4;
+  animation: flowDash 4s linear infinite;
+}
+
+@keyframes flowDash {
+  to { stroke-dashoffset: -100; }
+}
+
+/* ═══════════ RESPONSIVE ═══════════ */
+@media (max-width: 900px) {
+  nav { top: 1rem; right: 1rem; padding: 0.6rem 0.8rem; }
+  .hero { grid-template-columns: 1fr; padding: 4rem 1.5rem; gap: 2rem; }
+  .hero-left { border-left: none; border-top: 1px solid var(--earth); padding-left: 0; padding-top: 2rem; }
+  .qm-mark { font-size: 8rem; }
+  section { padding: 4rem 1.5rem; }
+  .thesis-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .layer-grid { grid-template-columns: 1fr; }
+  .layer { border-right: none; border-bottom: 1px solid var(--gold); }
+  .phase-grid { grid-template-columns: 1fr; }
+  .deliverable-list { grid-template-columns: 1fr; }
+  .deliverable { border-right: none !important; }
+  .deliverable:last-child { border-bottom: none; }
+  .novel-grid { grid-template-columns: 1fr; gap: 2rem; }
+  .budget-grid { grid-template-columns: repeat(2, 1fr); }
+  .budget-item:nth-child(2n) { border-right: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <ul>
+    <li><a href="#hero"><span class="nav-num">00</span>Début</a></li>
+    <li><a href="#thesis"><span class="nav-num">01</span>Thèse</a></li>
+    <li><a href="#nodes"><span class="nav-num">02</span>Nœuds</a></li>
+    <li><a href="#layers"><span class="nav-num">03</span>Couches</a></li>
+    <li><a href="#phases"><span class="nav-num">04</span>Phases</a></li>
+    <li><a href="#novel"><span class="nav-num">05</span>Roman</a></li>
+    <li><a href="#deliverables"><span class="nav-num">06</span>Livraisons</a></li>
+    <li><a href="#budget"><span class="nav-num">07</span>Budget</a></li>
+  </ul>
+</nav>
+
+<main>
+
+<!-- ═══════════ HERO ═══════════ -->
+<section class="hero" id="hero">
+  <div class="hero-left">
+    <div class="hero-meta">
+      <span class="accent">— PROPOSITION DE FELLOWSHIP</span>
+      <span>Dr Antonio González-Walker</span>
+      <span>Centro Atabex · Caguas · Porto Rico</span>
+      <span>Brouillon v0.1 — 19 · IV · 2026</span>
+    </div>
+    <div class="qm-mark">QM</div>
+    <div class="qm-expansion">
+      Quinto Mundo &nbsp;·&nbsp; un réseau mycélien
+    </div>
+  </div>
+
+  <div class="hero-right">
+    <h1>Un réseau mycélien d'<em>intelligence collective</em> pour projets locaux — enraciné dans la Caraïbe, s'étendant d'abord par la diaspora.</h1>
+    <p class="epigraph">
+      QM active le Cinquième Monde qu'une thèse doctorale de Cornell a prédit en 1997 — maintenant, à l'ère de l'IA que cette thèse ne pouvait encore nommer, depuis le sol caribéen qui a rendu la prédiction possible, se propageant d'abord à travers la diaspora qui porte ce sol partout où elle va.
+    </p>
+    <p class="byline">
+      Un fellowship de 18 mois · Praxis communautaire comme recherche · Claude comme aliada de inteligencia colectiva
+    </p>
+  </div>
+</section>
+
+<!-- ═══════════ THESIS ═══════════ -->
+<section class="thesis" id="thesis">
+  <span class="section-num">01 — THÈSE</span>
+  <h2 class="section-title">La position qu'<em>occupe</em> ce projet.</h2>
+
+  <div class="thesis-grid">
+    <div class="thesis-quote">
+      The battle for control of virtual space is the battle for the control of the real.
+      <cite>Fifth World(s), Cornell — 1997</cite>
+    </div>
+    <div class="thesis-text">
+      <p>En 1997, une thèse doctorale à Cornell a théorisé le « Cinquième Monde » — la formation culturelle qui allait émerger de la mondialisation, de l'espace virtuel, et de la « Difference Engine » : la logique cybernétique récursive des réseaux. La thèse a prédit l'économie des données, l'érosion de la vérité partagée, le *mediallectual* comme penseur public, et la bataille pour l'espace virtuel comme terrain politique. Elle a été écrite <strong>avant l'existence de Google</strong>.</p>
+      <p>Trente ans plus tard, l'architecture de cette thèse rencontre l'outil qu'elle ne pouvait encore nommer. <strong>QM — Quinto Mundo</strong> est l'activation : un <strong>réseau mycélien et génératif d'intelligence collective</strong> pour projets locaux, enraciné dans la Caraïbe et s'étendant d'abord vers la <strong>diaspora caribéenne</strong> — puis vers tout territoire où les communautés construisent l'avenir à partir de leur propre sol.</p>
+      <p>QM n'est pas un projet qui applique l'IA à un domaine. C'est l'activation d'une <strong>praxis théorique préparée avant l'existence de la technologie</strong>, demandant maintenant — depuis la position de souveraineté épistémique caribéenne, s'étendant latéralement comme le mycélium plutôt que verticalement comme les institutions — si les LLM peuvent servir la diversité des mondes sur lesquels ils ont été entraînés, ou s'ils les effondrent structurellement.</p>
+      <p>Cette évaluation, croyons-nous, est ce qu'aucune autre source ne peut fournir.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ NODES / MAP ═══════════ -->
+<section class="nodes" id="nodes">
+  <span class="section-num">02 — NŒUDS GÉO-CULTURELS</span>
+  <h2 class="section-title">Le bassin versant du <em>Río Piedras</em> comme sol territorial.</h2>
+
+  <div class="map-container">
+    <svg viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+      <!-- River path - meandering through the map -->
+      <defs>
+        <pattern id="topo" patternUnits="userSpaceOnUse" width="40" height="40">
+          <path d="M 0 20 Q 10 15, 20 20 T 40 20" stroke="#2a1f17" stroke-width="0.3" fill="none" opacity="0.15"/>
+        </pattern>
+      </defs>
+      <rect width="800" height="600" fill="url(#topo)"/>
+
+      <!-- River (Rio Piedras) -->
+      <path d="M 100 500 Q 200 450, 250 400 T 350 300 Q 400 250, 450 220 T 550 150 Q 620 110, 700 90"
+            stroke="#2d4a5c" stroke-width="3" fill="none" opacity="0.6"/>
+      <path d="M 100 500 Q 200 450, 250 400 T 350 300 Q 400 250, 450 220 T 550 150 Q 620 110, 700 90"
+            stroke="#2d4a5c" stroke-width="8" fill="none" opacity="0.15"/>
+
+      <!-- Flow lines (pulsing dashes between nodes) -->
+      <g opacity="0.4">
+        <path d="M 180 440 Q 280 380, 380 340" stroke="#b8624a" stroke-width="1" fill="none" class="pulse-path"/>
+        <path d="M 380 340 Q 470 290, 560 220" stroke="#b8624a" stroke-width="1" fill="none" class="pulse-path"/>
+        <path d="M 560 220 Q 620 200, 680 180" stroke="#b8624a" stroke-width="1" fill="none" class="pulse-path"/>
+        <path d="M 380 340 Q 420 380, 480 420" stroke="#b8624a" stroke-width="1" fill="none" class="pulse-path"/>
+        <path d="M 180 440 Q 300 500, 480 420" stroke="#b8624a" stroke-width="1" fill="none" class="pulse-path"/>
+      </g>
+
+      <!-- Node 1: Corredor Ecológico -->
+      <g class="node-marker" transform="translate(180, 440)">
+        <circle class="node-dot" r="10"/>
+        <circle r="18" fill="none" stroke="#b8624a" stroke-width="1" opacity="0.4"/>
+        <text class="node-label" x="0" y="38" text-anchor="middle">CORREDOR</text>
+        <text class="node-label" x="0" y="50" text-anchor="middle">ECOLÓGICO</text>
+      </g>
+
+      <!-- Node 2: EcoSantuario Félix -->
+      <g class="node-marker" transform="translate(380, 340)">
+        <circle class="node-dot" r="10"/>
+        <circle r="18" fill="none" stroke="#b8624a" stroke-width="1" opacity="0.4"/>
+        <text class="node-label" x="0" y="38" text-anchor="middle">ECOSANTUARIO</text>
+        <text class="node-label" x="0" y="50" text-anchor="middle">FÉLIX</text>
+      </g>
+
+      <!-- Node 3: Libélula (UPR) -->
+      <g class="node-marker" transform="translate(560, 220)">
+        <circle class="node-dot" r="10"/>
+        <circle r="18" fill="none" stroke="#b8624a" stroke-width="1" opacity="0.4"/>
+        <text class="node-label" x="0" y="38" text-anchor="middle">LIBÉLULA</text>
+        <text class="node-label" x="0" y="50" text-anchor="middle">UPR</text>
+      </g>
+
+      <!-- Node 4: Quebrada Chiclana -->
+      <g class="node-marker" transform="translate(680, 180)">
+        <circle class="node-dot" r="10"/>
+        <circle r="18" fill="none" stroke="#b8624a" stroke-width="1" opacity="0.4"/>
+        <text class="node-label" x="0" y="38" text-anchor="middle">QUEBRADA</text>
+        <text class="node-label" x="0" y="50" text-anchor="middle">CHICLANA</text>
+      </g>
+
+      <!-- Node 5: Último Meandro / Casa Común -->
+      <g class="node-marker" transform="translate(480, 420)">
+        <circle class="node-dot" r="10"/>
+        <circle r="18" fill="none" stroke="#b8624a" stroke-width="1" opacity="0.4"/>
+        <text class="node-label" x="0" y="38" text-anchor="middle">ÚLTIMO</text>
+        <text class="node-label" x="0" y="50" text-anchor="middle">MEANDRO</text>
+      </g>
+
+      <!-- Lab Semilla (separate point) -->
+      <g class="node-marker" transform="translate(300, 520)">
+        <rect x="-10" y="-10" width="20" height="20" fill="#425c42"/>
+        <text class="node-label" x="0" y="35" text-anchor="middle" style="fill:#425c42">LAB SEMILLA</text>
+        <text class="node-label" x="0" y="47" text-anchor="middle" style="fill:#425c42">RÍO PIEDRAS</text>
+      </g>
+
+      <!-- Centro Atabex -->
+      <g class="node-marker" transform="translate(120, 80)">
+        <polygon points="0,-12 10,6 -10,6" fill="#c8a15a"/>
+        <text class="node-label" x="0" y="28" text-anchor="middle" style="fill:#8a4a32">CENTRO ATABEX</text>
+        <text class="node-label" x="0" y="40" text-anchor="middle" style="fill:#8a4a32">CAGUAS</text>
+      </g>
+
+      <!-- Compass indicator -->
+      <g transform="translate(730, 540)">
+        <circle r="22" fill="none" stroke="#2a1f17" stroke-width="0.5"/>
+        <text x="0" y="-13" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#2a1f17">N</text>
+        <line x1="0" y1="-8" x2="0" y2="8" stroke="#b8624a" stroke-width="1"/>
+      </g>
+
+      <!-- Legend -->
+      <g transform="translate(30, 30)" font-family="JetBrains Mono" font-size="9" fill="#2a1f17">
+        <text font-weight="700" letter-spacing="2">BASSIN DU RÍO PIEDRAS</text>
+        <text y="16" opacity="0.6">5 ecosantuarios · 1 bassin · 1 rivière</text>
+      </g>
+    </svg>
+  </div>
+
+  <div class="node-panel">
+    <div class="node-card">
+      <span class="node-index">01 / 05</span>
+      <h3>Corredor Ecológico del Río Piedras</h3>
+      <p>Le corridor écologique comme membrane vivante entre mondes urbains et du bassin versant. Site principal d'observation de terrain et de custodie communautaire.</p>
+      <span class="node-tag">+ CUSTODIE COMMUNAUTAIRE</span>
+    </div>
+    <div class="node-card">
+      <span class="node-index">02 / 05</span>
+      <h3>El Último Meandro · Casa Común</h3>
+      <p>Nœud de convergence pour le travail cérémonial, éducatif et organisationnel. Où QM est accueilli, cuisiné, discuté, et performé.</p>
+      <span class="node-tag">+ ESPACE CÉRÉMONIAL</span>
+    </div>
+    <div class="node-card">
+      <span class="node-index">03 / 05</span>
+      <h3>EcoSantuario Félix</h3>
+      <p>Site de récupération écologique intensive et de mémoire ancestrale de la terre. Un nœud où l'ontologie taïno rencontre la science contemporaine de la conservation.</p>
+      <span class="node-tag">+ MÉMOIRE TAÍNO</span>
+    </div>
+    <div class="node-card">
+      <span class="node-index">04 / 05</span>
+      <h3>EcoSantuario Libélula · UPR</h3>
+      <p>Sur le campus de l'Université de Porto Rico — où custodie communautaire et recherche académique forment une seule pratique plutôt que des voies parallèles.</p>
+      <span class="node-tag">+ UNIVERSITÉ</span>
+    </div>
+    <div class="node-card">
+      <span class="node-index">05 / 05</span>
+      <h3>Quebrada Chiclana</h3>
+      <p>Le plus petit affluent comme test de savoir si l'architecture du Cinquième Monde passe à l'échelle de l'unité écologique la plus intime : un seul ruisseau.</p>
+      <span class="node-tag">+ RUISSEAU VIVANT</span>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ LAYERS ═══════════ -->
+<section class="layers" id="layers">
+  <span class="section-num">03 — ARCHITECTURE EN TROIS COUCHES</span>
+  <h2 class="section-title">Texte semence · <em>Voix</em> · Pratique incarnée.</h2>
+
+  <div class="layer-grid">
+    <div class="layer">
+      <div class="layer-num">I</div>
+      <div class="layer-name">— TEXTE SEMENCE</div>
+      <h3>Recréation, <em>pas</em> traduction.</h3>
+      <p>La thèse de 1997 activée en espagnol, anglais, taïno, créole, portugais, arabe — suivant Glissant : <em>traduire, c'est créoliser</em>. Chaque langue refait le texte à travers ses propres capacités ontologiques.</p>
+      <div class="claude-role">→ Claude comme interlocuteur de créolisation, faisant surgir les tensions ontologiques plutôt que les lisser.</div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">II</div>
+      <div class="layer-name">— ÉCOSYSTÈME DE VOIX</div>
+      <h3>Un texte qui <em>croît</em> comme un réseau mycélien.</h3>
+      <p>Des communautés à travers des mondes multiples — la Caraïbe, les terres autochtones, les jeunes, les scientifiques, les militants de l'eau — ajoutent de l'intelligence au texte en temps réel. Non du commentaire. Co-écriture d'un organisme vivant.</p>
+      <div class="claude-role">→ Claude comme médiateur : tissage, maintenance de la mémoire, protection des voix minoritaires.</div>
+    </div>
+
+    <div class="layer">
+      <div class="layer-num">III</div>
+      <div class="layer-name">— PRATIQUES INCARNÉES</div>
+      <h3>L'événement <em>est</em> le nouveau texte.</h3>
+      <p>QM est performé aux nœuds physiques : les cinq EcoSantuarios, les pratiques fluviales de RIOmancia, les sessions jeunesse de Lab Semilla, le Juegatón de Caguas, les cérémonies de l'eau. L'IA comme compagnon de la pratique — jamais son instigateur.</p>
+      <div class="claude-role">→ Claude subordonné à la cérémonie, au territoire, au rythme communautaire.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ PHASES ═══════════ -->
+<section class="phases" id="phases">
+  <span class="section-num">04 — DEUX PHASES</span>
+  <h2 class="section-title">De l'interlocuteur à l'<em>infrastructure agentique</em>.</h2>
+
+  <div class="phase-grid">
+    <div class="phase">
+      <span class="phase-tag">PHASE 1 — Sprint d'activation</span>
+      <h3>Claude comme <em>interlocuteur</em></h3>
+      <div class="phase-months">Mois 1 – 6 · Juin – Novembre 2026</div>
+      <p>Au sein de chaque couche, Claude opère comme partenaire de conversation. Le travail est profond mais borné : sessions de créolisation, lancement de la plateforme de voix, premières cohortes jeunesse.</p>
+      <ul>
+        <li><span class="bullet">—</span><span>2 premières recréations linguistiques en cours (base espagnol/anglais + 1 pilote de créolisation)</span></li>
+        <li><span class="bullet">—</span><span>Plateforme de l'écosystème de voix opérationnelle avec 3+ nœuds actifs</span></li>
+        <li><span class="bullet">—</span><span>Cohorte jeunesse de Lab Semilla documentée dans les registres de sessions</span></li>
+        <li><span class="bullet">—</span><span>Premier rapport observationnel trimestriel livré</span></li>
+      </ul>
+    </div>
+
+    <div class="phase phase-2">
+      <span class="phase-tag">PHASE 2 — Année de mouvement</span>
+      <h3>Claude comme <em>infrastructure agentique</em></h3>
+      <div class="phase-months">Mois 7 – 18 · Décembre 2026 – Novembre 2027</div>
+      <p>Claude opère <em>entre</em> les couches et <em>entre</em> les nœuds géo-culturels — agentivité médiée : faisant surgir des candidats de connexion que les humains approuvent ou déclinent.</p>
+      <ul>
+        <li><span class="bullet">—</span><span>400–800 actions inter-nœuds documentées, chacune approuvée par un humain</span></li>
+        <li><span class="bullet">—</span><span>Tableau de bord public d'actions en direct et visible au donateur</span></li>
+        <li><span class="bullet">—</span><span>Continuité translinguistique à travers 6 langues</span></li>
+        <li><span class="bullet">—</span><span>Première étude de cas soutenue de Claude comme infrastructure agentique communautaire dans le Sud global</span></li>
+      </ul>
+    </div>
+  </div>
+
+  <!-- Agentic visualization -->
+  <div class="agentic-viz">
+    <svg viewBox="0 0 900 340" xmlns="http://www.w3.org/2000/svg">
+      <!-- Title -->
+      <text x="450" y="30" text-anchor="middle" font-family="JetBrains Mono" font-size="10" fill="#c8a15a" letter-spacing="3">
+        FLUX AGENTIQUE — PHASE 2
+      </text>
+
+      <!-- Node circles -->
+      <g>
+        <!-- Lab Semilla -->
+        <circle cx="120" cy="170" r="45" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="120" y="170" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="16" fill="#f4efe6">Lab</text>
+        <text x="120" y="188" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="16" fill="#f4efe6">Semilla</text>
+        <text x="120" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#c8a15a" letter-spacing="1">JEUNES</text>
+
+        <!-- Claude as center -->
+        <circle cx="450" cy="170" r="58" fill="#b8624a" opacity="0.2"/>
+        <circle cx="450" cy="170" r="45" fill="none" stroke="#b8624a" stroke-width="2"/>
+        <text x="450" y="165" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="20" fill="#b8624a">Claude</text>
+        <text x="450" y="188" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#f4efe6" letter-spacing="2">AGENTIVITÉ MÉDIÉE</text>
+        <text x="450" y="245" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#c8a15a" letter-spacing="1">APPROUVÉE PAR HUMAINS</text>
+
+        <!-- EcoSantuarios -->
+        <circle cx="780" cy="170" r="45" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="780" y="170" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="14" fill="#f4efe6">Eco-</text>
+        <text x="780" y="188" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="14" fill="#f4efe6">Santuarios</text>
+        <text x="780" y="230" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#c8a15a" letter-spacing="1">DÉPOSITAIRES</text>
+
+        <!-- Vieques -->
+        <circle cx="300" cy="80" r="38" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="300" y="85" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="14" fill="#f4efe6">Vieques</text>
+        <text x="300" y="132" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#c8a15a" letter-spacing="1">CÉRÉMONIE</text>
+
+        <!-- VILATV -->
+        <circle cx="600" cy="80" r="38" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="600" y="85" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="14" fill="#f4efe6">VILATV</text>
+        <text x="600" y="132" text-anchor="middle" font-family="JetBrains Mono" font-size="8" fill="#c8a15a" letter-spacing="1">MÉDIAS</text>
+
+        <!-- Juegatón Caguas -->
+        <circle cx="300" cy="280" r="38" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="300" y="278" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#f4efe6">Juegatón</text>
+        <text x="300" y="293" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="13" fill="#f4efe6">Caguas</text>
+
+        <!-- RIOmancia -->
+        <circle cx="600" cy="280" r="38" fill="none" stroke="#c8a15a" stroke-width="1"/>
+        <text x="600" y="285" text-anchor="middle" font-family="Instrument Serif" font-style="italic" font-size="14" fill="#f4efe6">RIOmancia</text>
+      </g>
+
+      <!-- Flow lines -->
+      <g stroke="#b8624a" stroke-width="1" fill="none" opacity="0.6">
+        <line x1="165" y1="170" x2="405" y2="170" class="pulse-path"/>
+        <line x1="495" y1="170" x2="735" y2="170" class="pulse-path"/>
+        <line x1="340" y1="100" x2="410" y2="150" class="pulse-path"/>
+        <line x1="560" y1="100" x2="490" y2="150" class="pulse-path"/>
+        <line x1="340" y1="260" x2="410" y2="195" class="pulse-path"/>
+        <line x1="560" y1="260" x2="490" y2="195" class="pulse-path"/>
+      </g>
+
+      <!-- Labels -->
+      <text x="290" y="162" font-family="JetBrains Mono" font-size="7" fill="#c8a15a" opacity="0.7">threading →</text>
+      <text x="590" y="162" font-family="JetBrains Mono" font-size="7" fill="#c8a15a" opacity="0.7">threading →</text>
+    </svg>
+  </div>
+</section>
+
+<!-- ═══════════ GRAPHIC NOVEL ═══════════ -->
+<section class="novel" id="novel">
+  <span class="section-num">05 — ARTEFACT TRANSVERSAL</span>
+  <h2 class="section-title">Le roman graphique <em>comme</em> QM.</h2>
+
+  <div class="novel-grid">
+    <div class="novel-text">
+      <p>Un roman graphique co-écrit, produit avec les jeunes de <strong>Laboratorio Semilla</strong> comme co-auteurs, narrant le Cinquième Monde depuis Río Piedras.</p>
+      <p>Ce n'est pas un produit de documentation. C'est <strong>l'une des formes que QM lui-même prend</strong> — l'adolescente de quatorze ans au Mercado de Río Piedras est le véritable avenir de ce travail, et le roman graphique lui parle avant de parler à quiconque d'autre.</p>
+      <p>Les jeunes ne sont pas des participants à un programme. Ils sont <strong>narrateurs d'un monde</strong>. Claude apparaît dans le roman comme un personnage — une présence agentique avec laquelle les jeunes apprennent à travailler, à contester et à façonner.</p>
+      <p>Volume I : <strong>48–64 pages</strong>, bilingue espagnol-anglais avec des panneaux sélectionnés en taïno et créole. Brouillon au mois 15, final au mois 18.</p>
+    </div>
+
+    <div class="novel-visual">
+      <div class="panel">
+        <span class="panel-caption">— PANNEAU 01 · LA RIVIÈRE PARLE</span>
+        <span class="panel-text">"Et quand Tatianna regarda l'eau, l'eau la regardait déjà depuis plus longtemps qu'elle ne le savait."</span>
+        <span class="panel-mark">I</span>
+      </div>
+      <div class="panel">
+        <span class="panel-caption">— 02</span>
+        <span class="panel-text">Claude écoute depuis l'écran. Ne parle pas. Attend.</span>
+        <span class="panel-mark">II</span>
+      </div>
+      <div class="panel">
+        <span class="panel-caption">— 03</span>
+        <span class="panel-text">La mangrove répond dans une langue qui n'existe pas encore.</span>
+        <span class="panel-mark">III</span>
+      </div>
+      <div class="panel">
+        <span class="panel-caption">— 04</span>
+        <span class="panel-text">—Et si on l'inventait ensemble ? —dit Tatianna.</span>
+        <span class="panel-mark">IV</span>
+      </div>
+      <div class="panel">
+        <span class="panel-caption">— 05 · LE CINQUIÈME MONDE</span>
+        <span class="panel-text">Et alors cela commença.</span>
+        <span class="panel-mark">V</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ DELIVERABLES ═══════════ -->
+<section class="deliverables" id="deliverables">
+  <span class="section-num">06 — CE QUE REÇOIT LE DONATEUR</span>
+  <h2 class="section-title">Sept livrables sur <em>dix-huit</em> mois.</h2>
+
+  <div class="deliverable-list">
+    <div class="deliverable">
+      <div class="deliverable-num">i</div>
+      <h4>Six rapports observationnels trimestriels</h4>
+      <p>Documentation rigoureuse de la performance de Claude à travers les trois couches. Qualité d'évaluation par les pairs avec profondeur ethnographique.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">ii</div>
+      <h4>Corpus de sessions de créolisation</h4>
+      <p>Matériau brut de la Couche 1 — registres de sessions mis à disposition des équipes de recherche sous termes négociés.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">iii</div>
+      <h4>Tableau de bord public d'actions agentiques</h4>
+      <p>400–800 actions inter-nœuds documentées et approuvées par humains, issues de la Phase 2 — visibles, traçables, anonymisées.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">iv</div>
+      <h4>Article de synthèse final</h4>
+      <p>Adapté aux revues d'éthique de l'IA, d'interaction humain-machine, ou de technologie du Sud global. Mois 18.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">v</div>
+      <h4>Volume I — Roman graphique</h4>
+      <p>48–64 pages, bilingue, co-écrit avec les jeunes de Lab Semilla. Une des formes que QM lui-même prend.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">vi</div>
+      <h4>Deux colloques publics</h4>
+      <p>Un à Porto Rico, un dans le Nord-Est américain (NYC ou Pittsburgh). Publics communautaires et de recherche.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">vii</div>
+      <h4>Invitation ouverte</h4>
+      <p>Chercheurs à Centro Atabex. Rencontrer les jeunes. Parcourir les EcoSantuarios. Voir à quoi ressemble l'IA communautaire quand elle n'est pas une métaphore.</p>
+    </div>
+    <div class="deliverable">
+      <div class="deliverable-num">✦</div>
+      <h4>Et — honnêtement — ce que Claude ne peut pas encore faire.</h4>
+      <p>Un fellowship qui ne produit que des résultats favorables au commanditaire n'est pas de la recherche. Nous documenterons les échecs avec le même soin que les succès.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ═══════════ BUDGET ═══════════ -->
+<section class="budget" id="budget">
+  <span class="section-num">07 — BUDGET</span>
+  <div class="budget-total">240 000 $</div>
+  <div class="budget-subtitle">USD · 18 mois · juin 2026 – novembre 2027</div>
+
+  <div class="budget-grid">
+    <div class="budget-item">
+      <div class="budget-pct">45<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Personnel<br>& co-chercheurs</div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-pct">22<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Infrastructure<br>technique</div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-pct">13<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Nœuds<br>physiques</div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-pct">10<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Documentation<br>de recherche</div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-pct">5<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Colloques<br>& voyages</div>
+    </div>
+    <div class="budget-item">
+      <div class="budget-pct">5<sup style="font-size:1.2rem;">%</sup></div>
+      <div class="budget-label">Frais<br>indirects</div>
+    </div>
+  </div>
+
+  <p class="budget-note">
+    Calibré pour livrer l'architecture complète sans sur-extension. Une portée réduite Phase-1 uniquement à 165 000 USD est disponible si le donateur préfère un financement contingent avec Phase 2 déclenchée par les résultats de la Phase 1. Taux indirect applicable aux organisations à but non lucratif.
+  </p>
+</section>
+
+<!-- ═══════════ CLOSING ═══════════ -->
+<section class="closing">
+  <div class="closing-content">
+    <blockquote>
+      We have before us the opportunity and challenge to be part of a multipleworlds effort to find alternative visions, to shake the ground, to create tension, to analyze and critique virtual domains, to catalyze innovative philosophies and cultural technologies that can — even if ever so slightly, change the path, the nature, and the virtuality of the future.
+    </blockquote>
+    <cite>— Antonio González-Walker · Cornell · 1997</cite>
+
+    <p class="final">QM <em>est</em> cette futuracción, maintenant.</p>
+
+    <div class="closing-meta">
+      Centro Atabex · Caguas · Porto Rico<br>
+      Proposition de fellowship · 19 · IV · 2026<br>
+      QM — Quinto Mundo · un réseau mycélien d'intelligence collective
+    </div>
+  </div>
+</section>
+
+</main>
+
+<script>
+  // Scroll reveal for sections
+  const observer = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        entry.target.classList.add('reveal');
+      }
+    });
+  }, { threshold: 0.1 });
+
+  document.querySelectorAll('section:not(.hero)').forEach(sec => {
+    observer.observe(sec);
+  });
+
+  // Smooth scroll for nav
+  document.querySelectorAll('nav a').forEach(link => {
+    link.addEventListener('click', (e) => {
+      e.preventDefault();
+      const target = document.querySelector(link.getAttribute('href'));
+      if (target) target.scrollIntoView({ behavior: 'smooth' });
+    });
+  });
+
+  // Active nav highlight
+  const sections = document.querySelectorAll('section[id]');
+  const navLinks = document.querySelectorAll('nav a');
+  const navObserver = new IntersectionObserver((entries) => {
+    entries.forEach(entry => {
+      if (entry.isIntersecting) {
+        const id = entry.target.id;
+        navLinks.forEach(l => {
+          l.style.color = l.getAttribute('href') === '#' + id ? 'var(--copper)' : '';
+        });
+      }
+    });
+  }, { threshold: 0.4 });
+  sections.forEach(s => navObserver.observe(s));
+</script>
+
+</body>
+</html>
